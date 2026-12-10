@@ -813,7 +813,8 @@ function drawGrowth(data, chart) {
     chart.append("g")
       .call(d3.axisLeft(Y_A))
       .selectAll("text")
-        .classed("yAxis", true);
+        .classed("xaxis", true)
+        .attr("transform", "translate(-15, 0) rotate(-5)");
 
     // adding Y-axis to a "g" container in the SVG
     
@@ -1607,6 +1608,33 @@ function make_solesvg() {
 }
 
 
+function removeIMGDIV() {
+  const img = d3.select(".image-container");
+
+  img.selectAll("*").remove();
+}
+
+function image_div(link, alt) {
+
+  const img = d3.select(".image-container");
+
+  img.selectAll("*").remove();
+
+  img.append("img")
+    .attr("id", "anime_four")
+    .attr("max-width", "100%")
+    .attr("height", "auto")
+    //.style("object-fit", "cover")
+    //https://css-tricks.com/almanac/properties/o/object-fit/
+    .style("object-fit", "cover")
+    .style("overflow-y", "hidden")
+    .style("margin-left", "0px")
+    .attr("src", link)
+    .attr("alt", alt);
+
+}
+
+
 function image_solesvg(link, alt) {
 
   const SOLE_SVG = make_solesvg();
@@ -1638,8 +1666,6 @@ function image_solesvg(link, alt) {
   .attr("href", link)
   .attr("transform", 
         `translate(${MARGIN.left}, ${MARGIN.top})`);
-  
-  
 
 }
 
@@ -1653,8 +1679,10 @@ function chart_solesvg_2010() {
   .append("g")
     .attr("id", "sole-svg-2010-rel")
     .attr("class", "div_bar_chart")
-    .attr("width", WIDTH)
-    .attr("height", HEIGHT)
+    //.attr("width", WIDTH)
+    .attr("max-width", "100%")
+    //.attr("height", HEIGHT)
+    .attr("height", "auto")
 
       .attr("transform", 
           `translate(${MARGIN.left}, ${MARGIN.top})`);
