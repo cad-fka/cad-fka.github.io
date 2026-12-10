@@ -1,11 +1,13 @@
 // using d3 for convenience
 const main = d3.select("main");
 const scrolly = main.select("#scrolly");
-//var scrolly = d3.select("main");
+//const scrolly = d3.select("main");
 const figure = scrolly.select("figure");
 const article = scrolly.select("article");
 const step = article.selectAll(".step");
 let caption = figure.select(".chart-title-item");
+
+console.log(caption);
 
 //console.log(`caption.for is ${caption.dataset.for}`);
 
@@ -15,12 +17,12 @@ const scroller = scrollama();
 // generic window resize listener event
 function handleResize() {
     // 1. update height of step elements
-    var stepH = Math.floor(window.innerHeight * 0.75);
+    const stepH = Math.floor(window.innerHeight * 0.75);
     step.style("height", stepH + "px");
     step.style("width", "250px")
 
-    var figureHeight = window.innerHeight / 2;
-    var figureMarginTop = (window.innerHeight - figureHeight) / 2;
+    const figureHeight = window.innerHeight / 2;
+    const figureMarginTop = (window.innerHeight - figureHeight) / 2;
     
     figure
         .style("height", figureHeight + "px")
@@ -51,7 +53,7 @@ function handleResize() {
 
 // scrollama event handlers
 
-var toolTipState = 'title';
+const toolTipState = 'title';
 
 /*
 scrollama magic happens here:
@@ -93,7 +95,9 @@ function handleStepEnter(response) {
             //showAnimeCover();
             showCaptionWN(CAPTION_WN);
             removeSoleSVGIMG();
-            showWNimage(WN_PLATFORM, ALT_PLATFORM);
+            //showWNimage(WN_PLATFORM, ALT_PLATFORM);
+            image_div(WN_PLATFORM, ALT_PLATFORM);
+
 
 
             //hideBarChart();
@@ -160,8 +164,10 @@ function handleStepEnter(response) {
 
             removeSoleSVG();
             //showCaptionWN(CAPTION_WN);
-            removeSoleSVGIMG();
-            showWNimage(WN_REZERO, ALT_REZERO);
+            //removeSoleSVGIMG();
+            //showWNimage(WN_REZERO, ALT_REZERO);
+            removeIMGDIV();
+            image_div(WN_REZERO, ALT_REZERO);
             
 
             //removeIMG();
@@ -209,8 +215,11 @@ function handleStepEnter(response) {
 
             //removeSoleSVG();
 
-            removeSoleSVGIMG();
-            showWNimage(WN_MEME, ALT_MEME);
+            //removeSoleSVGIMG();
+            //showWNimage(WN_MEME, ALT_MEME);
+
+            removeIMGDIV();
+            image_div(WN_MEME, ALT_MEME);
 
             //removeSoleSVG();
 
@@ -271,8 +280,11 @@ function handleStepEnter(response) {
 
             //removeSoleSVG();
 
-            removeSoleSVGIMG();
-            showWNimage(ANIME_SIX, ALT_ANIME);
+            //removeSoleSVGIMG();
+            //showWNimage(ANIME_SIX, ALT_ANIME);
+
+            removeIMGDIV();
+            image_div(ANIME_SIX, ALT_ANIME);
 
 
 
@@ -319,6 +331,8 @@ function handleStepEnter(response) {
             //remove2020rel();
             //removeOtherScore2020();
             removeSoleSVGIMG();
+            removeIMGDIV();
+
             animatechart_2010_solesvg();
 
 
