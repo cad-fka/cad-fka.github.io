@@ -813,8 +813,7 @@ function drawGrowth(data, chart) {
     chart.append("g")
       .call(d3.axisLeft(Y_A))
       .selectAll("text")
-        .classed("xaxis", true)
-        .attr("transform", "translate(-15, 0) rotate(-5)");
+        .classed("yAxis", true);
 
     // adding Y-axis to a "g" container in the SVG
     
