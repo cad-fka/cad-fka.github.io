@@ -314,7 +314,7 @@ function handleStepEnter(response) {
             //showBarChart2020Score();
             //animatechartScore_2020();
             hideCaptionWN();
-            showCaptionWN(CAPTION_REL_2020);
+            showCaptionWN(CAPTION_REL_2010);
 
             //remove2020rel();
             //removeOtherScore2020();
