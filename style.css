@@ -4,7 +4,7 @@ abbr,acronym,address,applet,big,blockquote,body,caption,cite,code,dd,del,dfn,div
 
 
 /* =============================================================
-   1. DESIGN TOKENS: change colors and fonts here
+   1. DESIGN TOKENS
    ============================================================= */
 
 
@@ -1048,7 +1048,7 @@ a{
 
         grid-area: section-hero;
         min-height: 10%;
-        max-height: 100%;
+        /*max-height: 100%;*/
         /*height: 50px;*/
         /*width: 1000px;*/
         max-width: 100%;
@@ -1062,17 +1062,26 @@ a{
         flex-shrink: 10;
         flex-direction: column;
 
-        align-items:center;
+        align-items:flex-start;
        
         background-color: navajowhite;
         background-color: #000080;
         padding-top: 5%;
-        padding: 50px;
+        padding-left: 10px;
         overflow-x: hidden;
+    
+        
 
 
 
 
+    }
+
+    .hero-title {
+        font-size: 20px;
+    }
+    .hero-sub {
+        font-size: 16px;
     }
     
     .full-story {
@@ -1115,8 +1124,12 @@ a{
     }
     /*uzing zoom can work https://stackoverflow.com/questions/63815101/d3js-how-do-i-make-my-visualization-responsive*/
     .barstor {
-        zoom: 2.0;
+        zoom: 0.6;
         margin-left: 10px;
+    }
+
+    .mybars {
+        zoom: 0.3;
     }
 
     .yAxis text {
@@ -1127,6 +1140,20 @@ a{
     .xAxis text {
         font-size: 10px;
         color: black;
+    }
+
+    #sole-svg-image {
+        width: 200px;
+        height: 200px;
+    }
+    #anime_four {
+        width: 100%;
+        height:100%;
+    }
+
+    #sole-svg-2020-rel {
+        width: 20px;
+        height: 20px;
     }
 
     
