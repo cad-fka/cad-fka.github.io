@@ -272,7 +272,7 @@ function handleStepEnter(response) {
             //removeSoleSVG();
 
             removeSoleSVGIMG();
-            showWNimage(ANIME_SIX);
+            showWNimage(ANIME_SIX, ALT_ANIME);
 
 
 
