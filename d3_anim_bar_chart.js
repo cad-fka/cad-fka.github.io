@@ -151,9 +151,9 @@ function hideAnimeCover(){
 
 }
 
-function showWNimage(link){
+function showWNimage(link, alt){
     //d3.select("#testing_one_svg").selectAll("#anime_four").transition().duration(200).style("opacity", 1);
-    image_solesvg(link);
+    image_solesvg(link, alt);
 
     
 }
@@ -1614,19 +1614,19 @@ function image_solesvg(link, alt) {
 
   SOLE_SVG.attr("id", "sole-svg-image")
   
-  //.attr("width", '650px')
-  .attr("width", '100%')
-  .attr("height", '100%');
-  //.attr("height", '650px');
+  .attr("width", '650px')
+  //.attr("width", '100%')
+  //.attr("height", '100%');
+  .attr("height", '650px');
 
 
   
   SOLE_SVG.append("image")
   .attr("id", "anime_four")
-  //.attr("max-width", "100%")
-  //.attr("max-height", "100%")
-  //.attr("min-height", "10%")
-  //.attr("min-width", "10%")
+  .attr("max-width", "100%")
+  .attr("max-height", "100%")
+  .attr("min-height", "10%")
+  .attr("min-width", "10%")
   //.attr("height", HEIGHT_SVG - 300)
   //.attr("height", "100%")
   .attr("x", "-150")
