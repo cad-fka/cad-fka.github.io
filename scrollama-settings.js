@@ -53,7 +53,7 @@ function handleResize() {
 
 // scrollama event handlers
 
-let toolTipState = 'title';
+//let toolTipState = 'title';
 
 /*
 scrollama magic happens here:
@@ -83,7 +83,7 @@ function handleStepEnter(response) {
     // update graphic based on step
     switch(currentIndex){
         case 0:
-            toolTipState = 'title';
+            //toolTipState = 'title';
 
             console.log("at case 0, which should be step 1?");
             //dotColorGrey();
@@ -140,7 +140,7 @@ function handleStepEnter(response) {
             }
             break;
         case 1:
-            toolTipState = 'title score';
+            //toolTipState = 'title score';
 
             // instead of animecover, could have the bar chart already started on 2010, 
             // and then animated for the other 9 years. Similar pattern for 2020 to speed things up?
@@ -198,7 +198,7 @@ function handleStepEnter(response) {
 
             break;
         case 2:
-            toolTipState = 'title score magnitude';
+            //toolTipState = 'title score magnitude';
 
             //hideChart();
 
