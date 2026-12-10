@@ -236,7 +236,7 @@ const ANIME_IM = d3.select("#anime_image")
     //https://css-tricks.com/almanac/properties/o/object-fit/
     .style("object-fit", "scale-down")
     .style("overflow", "hidden")
-    .style("margin-left", "200px")
+    .style("margin-left", "")
     .attr("src", ANIME_FOUR);
 
     
