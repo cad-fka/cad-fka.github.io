@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <title>The Growth of Webnovels and Webtoons as sources for Anime</title>
+      <meta name="description" content="An example of how to combine scrollama.js with d3.js for scrollytelling" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <script src="https://unpkg.com/scrollama" defer></script>
+ 
+      <link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=BJCree:wght@400;500;600;700&family=Caprasimo&family=Handjet:wght,ELSH@100..900,2&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Mochiy+Pop+One&family=Shrikhand&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  </head>
+
+  <body class="page-layout">
+     <!--
+    Also need a navbar; should work like id="language"
+    -->
+    <!--- Do want the navbar here though
+    
+    Are these just anchors
+
+    Maybe copy Contents section (need an eventlistener for the button)
+
+    from https://pudding.cool/2026/11/pi/
+
+    Active/Inactive on homepage can be shown with an emoji
+    or inactive/in progress have the sad emoji on them?
+    https://stock.adobe.com/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=sad+Anime+girl&order=relevance&search_page=1&search_type=usertyped&acp=&aco=sad+Anime+girl&get_facets=0&asset_id=503770156
+
+    -->
+   
+    <!-- also need a navabr to get you back to the homepage-->
+    <!-- actually, can probably just put an emoji at the center -->
+
+    <!-- could just make this the logo?-->
+     <!-- just replace with a home icon like SQLNoir-->
+      <!-- 
+    <div class="home-bar">
+       
+        <a href=""> Ani-(˶>⩊<˶)-lytics </a>
+        <a href="" class="home-bar-item"> 
+            <img src="./home.png"> 
+            <p> Home</p>
+        </a> <span>|</span>
+        <a href=""> Stories </a>
+        <a href=""> Ani-(˶>⩊<˶)-lytics </a>
+    </div>
+    -->
+    <div class="home-bar" aria-controls="menu">
+        <!-- can just put the emoji in the center-->
+        <a href="" class="home-bar-item"> 
+            <img src="./home.png" alt="Home Icon"> 
+            <p> Home</p>
+        </a> <span>|</span>
+        <a href=""> Stories </a>
+        </a> <span>|</span>
+        <a href=""> GitHub </a>
+    </div>
+
+    <!--<progress value="0" max="8" class="progress" style="position: fixed;"></progress>-->
+    <!-- 
+    <div class="select_nav">
+        <a> Backward button</a>
+
+        <select>
+            <option> 
+                <a href="#language">Introduction </a>
+            </option>
+            <option> Background </option>
+            <option> 1990s </option>
+            <option> 2000s </option>
+            <option> 2010s </option>
+            <option> 2020s </option>
+            <option> Conclusion </option>
+        </select>
+        <a> Forward button</a>
+    </div>
+    -->
+    <!-- needs to be sticky-->
+     <!-- 
+    <div class="outline" id="outline">
+        Contents: 
+        <a href="http://edriessen.com/app/scrollytelling-demo/nl.html">Introduction</a> |
+        <a class="active" href="#background">Background</a> |
+        <a class="outline_item" href="http://edriessen.com/app/scrollytelling-demo/fr.html">2010s</a> |
+        <a href="http://edriessen.com/app/scrollytelling-demo/fr.html">2020s</a> |
+        <a href="http://edriessen.com/app/scrollytelling-demo/fr.html">Conclusion</a> | 
+        <a href="jsfiddle_d3.html">d3 animation</a> 
+        <a href="anilytics_homepage-2026_12_04.html">aniyltics homepage</a>
+    </div>
+    -->
+
+    <div class="hero" id="hero">
+        <h1 class="hero-title">
+            Web Novels: The Secret Sauce of the Anime Industry
+        </h1>
+        <!--
+        <h1 class="hero-title">
+            Webnovels: How Truck-kun turned me into a millionare
+        </h1>
+        -->
+        <!-- technically a subtitle? Any need if it is included in the title above?-->
+        <h2 class="hero-sub">
+            
+            Tracking the rise of Web Novels as a source of original content in the Anime industry.
+        </h2>
+
+        <p class="hero-scroll-cue">
+                 Scroll down to begin.
+        </p>
+        
+    </div>
+    <main>
+
+      <section id="scrolly" class="full-story">
+          
+        <!-- also need a caption here
+         
+        Refer to https://stackoverflow.com/questions/66158211/how-to-add-source-caption-and-a-small-logo-image-under-a-chart-in-d3-js
+        -->
+        <!--
+        <div class="graphic"> 
+            <figure class="graphic">
+                <figcaption class="figure-title">
+                    <div class="chart-titles">
+                        can give the "g" an id, and replace it. rather than having multiple divs?-->
+                        <!-- 
+                        <div class="chart-title-item" id="chart-title-wn" data-step="1">
+                            <h2 class="chart-title"> Web Novel Background</h2>
+                            <p class="chart-desc"> This is a background on wbenovels</p>
+                        </div>
+                        <div style="display: none;">
+                            <h2> Web Novel to Anime Pipeline </h2>
+                            <p> Generally, WNs will be adapted into a print format before being subsequently adapted as an Anime</p>
+                        </div>
+                    
+                        <div id="chart-title-ex">
+
+                        </div>
+                    </div>
+                    <ul style="display: none;"><li>Legend?</li></ul>
+                </figcaption>
+                <div class="svg-container" id="testing_one_svg">
+                    
+                </div>
+            </figure>
+          </div>
+        
+         -->
+        <figure class="graphic">
+            <figcaption class="figure-title">
+                <div class="chart-titles">
+
+                    <div id="chart-title-ex">
+
+                    </div>
+                </div>
+                <ul style="display: none;"><li>Legend?</li></ul>
+            </figcaption>
+            <div class="svg-container" id="testing_one_svg">
+                
+            </div>
+        </figure>
+
+        <article class="steps">
+            
+            <!--
+            can use manga facial girl or boy for the homepage for the stories?
+
+            https://stock.adobe.com/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=sad+Anime+girl&order=relevance&search_page=1&search_type=usertyped&acp=&aco=sad+Anime+girl&get_facets=0&asset_id=377903641
+            -->
+            <div class="step" data-step="0" id="background">
+
+                <!-- probably too long
+                 
+                Can save these details for a longer story. Or even remove most of the background
+                Just stick with the Anime sttuff?
+                -->
+              
+                <h2 class="step-h2">Background</h2>
+                <p class="step-p">
+                    Web Novels (WNs) started in the early <mark class="highlight-year">1990s</mark>,
+                    but, it was not until the <mark class="highlight-year">2000s</mark> that <strong> modern-day </strong> <abbr title="Web Novels">WN</abbr> platforms arose like 
+    
+            <a href="https://syosetu.com/" class="step-link"> Shousetsuka ni Narou!</a> (Narou) in Japan.
+                </p>
+             
+            </div>
+
+            <div class="step" data-step="1" id="background">
+
+                <!-- probably too long
+                 
+                Can save these details for a longer story. Or even remove most of the background
+                Just stick with the Anime sttuff?
+
+                Can have aption handle the sub-titles (need ot finish the story and image and mobile resizing; can leave chart for 2026-12-09)
+                image for this oculd be pic of Royal Road example of Mother of LEarning 
+                -->
+              
+                <h2 class="step-h2">What is a Web Novel?</h2> <!--use this for the caption? Can use a pic of Narou here?-->
+                <p class="step-p">
+                    
+                    Web Novels are online stories written by amateur authors, that are generally uploaded to <abbr title="Web Novels">WN</abbr> platforms 
+                    such as <abbr title="Shousetsuka ni Narou!">Narou</abbr> for Japanese <abbr title="Web Novels">WNs</abbr>.
+                </p>
+            </div>
+
+            <div class="step" data-step="2" id="background">
+
+                <!-- probably too long
+                 
+                Can save these details for a longer story. Or even remove most of the background
+                Just stick with the Anime sttuff?
+
+                Can have aption handle the sub-titles (need ot finish the story and image and mobile resizing; can leave chart for 2026-12-09)
+                -->
+              
+                <h2 class="step-h2">How does a WN become an Anime?</h2> <!--use this for the caption? actually WN-to-Anime Pipeline works better-->
+                <p class="step-p">
+                   Generally, popular stories (e.g., Re:Zero) on a WN platform like <abbr title="Shousetsuka ni Narou!"> Narou </abbr> will first be adapted into a print format, 
+                   such as a Light Novel (LN) by a publisher like <a href="https://group.kadokawa.co.jp/global/">Kadokawa</a>.
+                   
+                </p>
+                <p class="step-p">
+                   If the <abbr title="Light Novel">LN</abbr> is commericially successful, then a Production Committee may finance an Anime adaptation.
+                </p>
+            </div>
+            <div class="step" data-step="3" id="background">
+
+                <!-- probably too long
+                 
+                Can use block 4 image of animes here, but probbaly want a broder around it?
+                -->
+              
+                <h2 class="step-h2">Popular Adaptations</h2> <!--use this for the caption? actually WN-to-Anime Pipeline works better-->
+                <p class="step-p">
+                   <span class="change-before">Popular</span>  Anime adaptions from WNs include:
+                </p>
+
+                <ul class="step-ul" role="list" >
+                    <li class="step-li" role="listitem"> 
+                        The Apothecary Diaries
+                        </li>
+                    <li class="step-li" role="listitem">
+
+                       KonoSuba: God's Blessing on This Wonderful World!
+                    </li>
+
+                    <li class="step-li" role="listitem">
+                        The Rising of the Shield Hero
+                    </li class="step-li" role="listitem">
+                  
+                    <li class="step-li" role="listitem">
+                        That Time I Got Reincarnated as a Slime
+                    </li>
+                    <li class="step-li" role="listitem">
+                        Lord of The Mysteries
+                    </li>
+                    <li class="step-li" role="listitem">
+                        Overlord
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="step" data-step="4">
+                <!-- (can also split into 2010 - 2014, and 15-19 while 2020-26)-->
+                <h2 class="step-h2">2010s </h2>
+                <p class="step-p">
+
+                    In the 2010s, the number of Anime adaptations of <abbr title="Web Novels"> WNs</abbr> cumulatively grew from <mark class="highlight"> 1</mark> to <mark class="highlight"> 40</mark> adaptations, 
+                    in just a six-year span from <mark class="highlight-year"> 2014</mark> to <mark class="highlight-year"> 2019</mark>.
+
+                </p>
+
+                <p class="step-p">
+
+                    This is a <mark>3900%</mark> increase in the number of Anime adaptations from <abbr title="Web Novels">WNs</abbr>.
+
+                </p>
+
+                <p class="step-p"> 
+                    <abbr title="Web Novels">WNs</abbr>  became the <mark class="highlight-rank">14th</mark> most popular source for Anime in this decade.
+                </p>
+                
+            </div>
+            
+            <div class="step" data-step="5">
+                <h2 class="step-h2"> 2010s</h2>
+                <p class="step-p">
+                    There were <mark class="highlight"> 2</mark> <abbr title="Web Novels">WNs</abbr> included in the Top 10 Animes per release year by <abbr title="MyAnimeList">MAL</abbr> score.
+                </p>
+                <p class="step-p">
+                    As we can see, the quality of Anime adaptations of <abbr title="Web Novels">WNs</abbr> are high despite their few numbers.
+                </p>
+            </div>
+            
+            <div class="step" data-step="6">
+                <h2 class="step-h2">2020s: Releases</h2>
+                <p class="step-p">
+
+                     Anime adaptations of <abbr title="Web Novels"> WNs</abbr> cumulatively grew from <mark class="highlight"> 67</mark> to <mark class="highlight"> 376</mark>,as of  <mark class="highlight-year">2026</mark>. 
+                   
+
+                </p>
+
+                <p class="step-p"> 
+                    <abbr title="Web Novels">WNs</abbr>  became the <mark class="highlight-rank">8th</mark> most popular source for Anime, as of 2026.
+                </p>
+
+               
+            </div>
+            
+            <div class="step" data-step="7">
+                <h2 class="step-h2">2020s: Top 10 Rankings</h2>
+                <p class="step-p">
+                    There were <mark class="highlight"> 6</mark> Anime adaptations of <abbr title="Web Novels">WNs</abbr> included in the Top 10 Animes per release year by <abbr title="MyAnimeList">MAL</abbr> score, as of 2026.
+                </p>
+                <p class="step-p">
+                    So even as more <mark class="highlight"> 6</mark> Anime adaptations of <abbr title="Web Novels">WNs</abbr> emerge, the quality of these adaptations is not decreasing.
+
+                    This has already exceeded the amount from the 2010s, and the decade is not over yet.
+                </p>
+
+            </div>
+            <div class="step" data-step="8">
+                <h2 class="step-h2">WN Growth since 2010</h2>
+                <p class="step-p">
+                    <!--Just a bar chart with a loading animation plus tooltip showing the growth (% change or total number change)
+                    of each source since 2010. -->
+                    <abbr title="Web Novel">WNs</abbr> are the fastest growing source of Anime adaptations since <mark class="highlight-year">2010</mark>, with a growth rate of <mark class="highlight"> 37500%</mark>.
+                </p>
+            </div>
+            <!-- add conclusion here and just give it an image at the end?-->
+             <div class="step" data-step="9">
+                <h2 class="step-h2"> Conclusion</h3>
+
+    
+                <p class="step-p">
+                    
+                    <!--Anime adaptations of <abbr title="Web Novels">WNs </abbr> have risen rapidly since 2010 with a growth rate of <mark class="highlight"> 37500% </mark>, 
+                    becoming the <mark class="highlight">XYZ (e.g.., 4th/5th)</mark> most popular source for Anime adaptations, and -->
+
+                    Anime adaptations of <abbr title="Web Novels">WNs </abbr> have risen rapidly since 2010, and are no slouches in terms of quality either. 
+
+                </p> 
+
+                <p class="step-p">
+                                        Now, the question is, <strong> will this trend continue on for the next decade</strong>?
+
+                </p> 
+                    
+                </div>
+        </article>
+          
+      </section>
+      <!-- should the conclusion be included in the scrolly story
+      <section class="conclusion" id="conclusion">
+        <h3> Conclusion</h3>
+
+        <span class="change_before"> change_before.</span>
+
+        <p class="step-p">
+            As we can see, Anime adaptations of WNs have risen rapidly since 2010 with a growth rate of percentage increase of XYZ%, firmly cementing WNs as the XYZ (e.g.., 4th/5th) most popular source for Animes.
+        </p> 
+      </section>
+      ?-->
+      <section class="discussion">
+        <section class="acknowledgement" id="acknowledgement">
+            <!-- Maybe add a references section?-->
+            <h3> Acknowledgement</h3>
+
+            <p>
+                
+                    I developed this scrollytelling story based on the following projects and articles:
+                
+            </p>
+            <ul class="step-ul">
+                <li>
+                    <a href="https://edriessen.com/app/scrollytelling-demo/"> Scrollytelling with scrollama.js and d3.js (demo) </a>
+                </li>
+                <li><a href="https://linetonthat.com/post/scrollytelling-uk-rainfall/"> My first scrollytelling project</a></li>
+                <li><a href="https://mipon.org/what-is-shousetsuka-ni-narou/">The Evolution of the Anime Industry - What is Shousetsuka ni Narou?</a></li>
+                <li><a href="https://umtan.github.io/alumni-giving-story/">2,317 Donors & The Long Arc of Alumni Giving (2010–2015)</a></li>
+                <li><a href="https://www.scott-ma.com/publications/webnovels/">Iida, Ichishi & Ma, Scott. (2025). Japanese Web Novels Media History, Platform, and Narrative. Mechademia Second Arc. 17. 150-167 </a></li>
+                <li><a href="https://d3-graph-gallery.com/">D3.js Graph Gallery</a></li>
+                <li><a href="https://www.goodmarketing.club/guide/d3-js-flourish-animated-bar-chart-with-line-by-line-code-explanations/">Flourish Animated Bar Chart with D3.js</a></li>
+                <li><a href="https://www.youtube.com/watch?v=fw1tQOv2U14">Adding Gridlines, Labels, and Custom Axis to D3 Bar Charts (D3.js Beginner's Guide)</a></li>
+            </ul>
+        </section>
+        <!--<section class="generic notes" id="footer">-->
+        <section class="notes" id="notes">
+            <!-- Maybe add a references section?-->
+            <h3> Notes</h3>
+
+            <p>
+                The initial MyAnimeList (MAL) Anime data was collected from the <a href="https://tenrai.org/"> Tenrai API </a> between November and December 2026. </p>
+
+            <p>The final datasets included in this story contained Anime released in the years between 2010 and 2026 in accordance with when WNs first started being adapted into Animes, and records that had a value in the year field, which excluded 5,352 records from the final dataset.</p>
+
+            <p><abbr title="MyAnimeList">MAL</abbr> is generally a platform for Western audiences, so the score metric may not reflect the same or similar sentiments as audiences in other regions, such as Japan, South Korea, and China.</p>
+            <!-- should abbrs be colored?-->
+            <p><abbr title="MyAnimeList">MAL</abbr> data may under-classify Anime adaptations of WNs, which have a print adaptation (e.g., LN or Manga adaptation), as being sourced from a print adaptation, rather than directly linking to the WN, such as in the case of Kusuriya no Hitorigoto 2nd Season, which was included in the Top 10 by score for Animes released in 2025.
+                    </p>
+            <p>For more information on the <abbr title="MyAnimeList">MAL</abbr> score and other metrics such as favorites and members, 
+                please refer to <a href="https://myanimelist.net/forum/?topicid=1565715">Ranked, popularity? thread on the <abbr title="MyAnimeList">MAL</abbr> forums </a> or title of the thread asking for more details</a>.
+                </p>
+        </section>
+    </section>
+
+    </main>
+    <!-- can make a section here that contains the acknowledgement and conclusion as Notes-->
+  
+    <!-- 
+    <section class="notes acknowledgement" id="footer">
+     
+        <h2> Acknowledgement</h2>
+
+        <p>
+            <i>
+                I developed this scrollytelling story based on the following projects:
+            </i>  
+        </p>
+        <ul class="step-ul">
+            <li class="step-li">
+                <a href="https://edriessen.com/app/scrollytelling-demo/"> Erik Driessen's scrolyltelling demo </a>
+            </li>
+            <li><a href="">Line-ton that's UK precipitation story,</a></li>
+            <li><a href="">ultam's scrolltellign story on donations,</a></li>
+            <li><a href="https://d3-graph-gallery.com/">D3.js Graph Gallery</a></li>
+            <li><a href="https://www.goodmarketing.club/guide/d3-js-flourish-animated-bar-chart-with-line-by-line-code-explanations/">Flourish Animated Bar Chart with D3.js,</a></li>
+            <li><a href="https://www.youtube.com/watch?v=fw1tQOv2U14">Adding Gridlines, Labels, and Custom Axis to D3 Bar Charts (D3.js Beginner's Guide)</a></li>
+        </ul>
+    </section>
+    -->
+   
+
+<!--     <div class='debug'></div> -->
+    <script src="src/d3.5.9.1.min.js"></script>
+    <script src="https://d3js.org/d3.v7.js"></script>
+    <script src="src/intersection-observer.js"></script>
+    <script src="data_and_variables.js"></script>
+    <script src="src/stickyfill.min.js"></script>
+    <script src="src/scrollama.min.js"></script>
+    <script src="data/aviciiTimData.js"></script>
+    <!--<script src="d3-animations.js"></script>-->
+    <script src="d3_anim_bar_chart.js"></script>
+    <script src="scrollama-settings.js"></script>
+  </body>
+</html>

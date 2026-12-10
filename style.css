@@ -1,0 +1,1143 @@
+/* CSS reset */
+/*a,abbr,acronym,address,applet,big,blockquote,body,caption,cite,code,dd,del,dfn,div,dl,dt,fieldset,font,form,h1,h2,h3,h4,h5,h6,html,iframe,img,ins,kbd,label,legend,li,object,ol,p,pre,q,s,samp,small,span,strike,sub,sup,table,tbody,td,tfoot,th,thead,tr,tt,ul,var{margin:0;padding:0;border:0;outline:0;font-weight:inherit;font-style:inherit;font-size:100%;font-family:inherit}:focus{outline:0}body{line-height:1;color:#000;background:#fff}ol,ul{list-style:none}table{border-collapse:separate;border-spacing:0}caption,td,th{text-align:left;font-weight:400}blockquote:after,blockquote:before,q:after,q:before{content:""}blockquote,q{quotes:"" ""}.alignleft{float:left}.alignright{float:right}.clear{clear:both}*/
+abbr,acronym,address,applet,big,blockquote,body,caption,cite,code,dd,del,dfn,div,dl,dt,fieldset,font,form,h1,h2,h3,h4,h5,h6,html,iframe,img,ins,kbd,label,legend,li,object,ol,p,pre,q,s,samp,small,span,strike,sub,sup,table,tbody,td,tfoot,th,thead,tr,tt,ul,var{margin:0;padding:0;border:0;outline:0;font-weight:inherit;font-style:inherit;font-size:100%;font-family:inherit}:focus{outline:0}body{line-height:1;color:#000;background:#fff}ol,ul{list-style:none}table{border-collapse:separate;border-spacing:0}caption,td,th{text-align:left;font-weight:400}blockquote:after,blockquote:before,q:after,q:before{content:""}blockquote,q{quotes:"" ""}.alignleft{float:left}.alignright{float:right}.clear{clear:both}
+
+
+/* =============================================================
+   1. DESIGN TOKENS: change colors and fonts here
+   ============================================================= */
+
+
+
+/* External font - add your choice from Google Fonts, Inter will not be graded */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=BJCree:wght@400;500;600;700&family=Handjet:wght,ELSH@100..900,2&family=Mochiy+Pop+One&display=swap');
+
+/* 
+Need to update these from 
+
+1. https://github.com/cad-fka/cad-fka.github.io/blob/main/tutorial_2-style.css
+2. https://github.com/umtan/alumni-giving-story/blob/main/css/style.css
+3. https://github.com/line-ton-that/line-ton-that.github.io/blob/main/public/styles/style.css
+4. https://github.com/cad-fka/cad-fka.github.io/blob/main/project_1-style.css
+*/
+:root {
+  /* Spacing scale */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Colors - customize these */
+  /* Colors - need one for each category (17?) */
+  --color-bg: hsl(210, 20%, 98%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-text: hsl(210, 10%, 20%);
+  --color-text-muted: hsl(210, 10%, 50%);
+  --color-accent: hsl(220, 80%, 50%);
+  --color-border: hsla(210, 10%, 20%, 0.1);
+  --color-chart-axis-y: black;
+  --color-chart-axis-x:black;
+  --color-discussion-heading: navajowhite;
+  --color-discussion-body: whitesmoke;
+  
+  /* Typography */
+  /*--font-body: 'Inter', system-ui, sans-serif;*/
+  --font-body: "Archivo", sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif; /* Change this */
+  --font-family-hero-title: "Handjet", sans-serif; /* also try mochy-pop*/
+  --font-family-hero-title: "Caprasimo", serif; /* also try mochy-pop*/
+  --font-family-hero-title: "Shrikhand", serif; /* also try mochy-pop*/
+  --font-family-hero-title: "Archivo", sans-serif;
+  --font-family-caption-title: "Mochiy Pop One", sans-serif;/* also try mochy-pop*/
+  --font-family-homebar-item: "Handjet", sans-serif; /* need one for the homebar*/
+  --font-family-story-body: "Spectral", serif;
+  --font-family-story-heading:  "Archivo", sans-serif;
+  --font-family-caption-sub: "Spectral", serif;
+  --font-size-story-body: 1em;
+  --font-size-story-heading: 1.2em;
+  --font-size-story-listitem: 0.8em;
+  --font-weight-story-heading:bold;
+  --font-weight-chart-axis-y:bold;
+  --font-size-chart-axis-y:0.5em;
+}
+
+/* =============================================================
+   2. PAGE LAYOUT
+   ============================================================= */
+
+* {
+    box-sizing: border-box;
+}
+.page-layout {
+  display: grid;
+  /* YOUR CODE: grid-template-areas */
+  grid-template-areas: 
+    "section-navbar"
+    "section-hero"
+    "section-article"
+    "section-discussion";
+    /*"section-footer";*/
+  /* YOUR CODE: grid-template-columns */
+  grid-template-columns: auto;
+  
+  /*grid-template-rows: 7% 33% 63% 7%;*/
+  /*row-gap: 2px;*/
+  justify-items:"self-start";
+  /*grid-template-rows: auto;*/
+  /* YOUR CODE: grid-template-rows */
+  min-height: 100vh;
+  column-gap: auto;
+  /*place-items: center;*/
+  /*gap: var(--spacing-xs);*/
+}
+
+/* CSS */
+
+/* probably remove font and color from here? Just image*/
+/*
+body{
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 18px;
+    /*line-height: 1.5em;*/
+    /*background-color: hsl(33, 46%, 91%);*/
+    /* 
+    need to cite
+
+    https://www.pexels.com/photo/rainbows-in-the-sky-6134009/
+
+    
+    background-image: url("https://images.pexels.com/photos/6134009/pexels-photo-6134009.jpeg");
+    color: #01080D;
+    margin:0px;
+}
+
+*/
+
+.handjet-gfont {
+  font-family: "Handjet", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+  font-variation-settings:
+    "ELGR" 1,
+    "ELSH" 2;
+}
+
+
+/* 
+Refer to https://css-tricks.com/reading-position-indicator/
+*/
+
+/* maybe change style for everything within the story
+
+=
+.story_title {
+    background-color: #A6055D;
+    color: #000;
+}
+
+/* Probably want to remove the body background */
+/* want to change this into a grid so that it is easier to do mobile change */
+/* so flexbox everything, and turn it into a grid */
+
+
+/* =============================================================
+   3. MAIN NAVBAR SECTION
+   ============================================================= */
+
+   /* Should this be here? */
+.home-bar {
+    grid-area: section-navbar;
+    display: flex;
+    flex-direction: row;
+    /*align-items: center;*/
+    align-items:flex-start;
+    /*justify-content:flex-start;*/
+    font-size: 20px;
+    background-color: whitesmoke;
+    /*margin: 2px;*/
+    
+    margin-bottom: 2px;
+    /*padding: 2px;*/
+    gap: 20px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    max-width: 100%;
+    height:100%;
+    margin: 0;
+    overflow-x: hidden;
+    /*
+    border-bottom: 0.2rem solid;
+    border-bottom-color: navajowhite;
+    */
+}
+.home-bar img {
+    object-fit: cover;
+    width:  20px;
+    height: 20px;
+}
+
+/* Still need to style <a> */
+.home-bar-item {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin-left: 5px;
+    background-color: rgb(245, 245, 220);
+}
+/* =============================================================
+   3. HERO SECTION
+   ============================================================= */
+
+.hero {
+
+    grid-area: section-hero;
+    min-height: 90px;
+    height: 300px;
+    /*width: 1000px;*/
+    max-width: 100%;
+    /*max-width:1184px;*/
+    min-width: 10%;
+    flex-wrap: nowrap;
+    /*margin: 0 auto;*/
+    margin: 0;
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+
+    align-items:self-start;
+    justify-items: flex-start;
+    background-color: navajowhite;
+    background-color: #000080;
+    padding-top: 5px;
+    padding: 50px;
+    overflow-x: hidden;
+
+
+
+
+}
+.hero-title {
+
+    font-weight:normal;
+    font-size: 45px;
+    text-align: left;
+    max-width: 800px;
+    max-width: 100%;
+    min-width: 10%;
+    letter-spacing: -0.02em;
+    line-height: 1.0;
+    color: navajowhite;
+    /*font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+    font-family: var(--font-family-hero-title);
+    margin-bottom: -0.5px;
+    /*margin-left: 50px;*/
+
+
+}
+
+.hero-sub {
+
+    font-weight: bold;
+    font-size: 20px;
+    text-align: left;
+    max-width: 800px;
+    font-family: var(--font-body);
+
+    margin-top: 1px;
+    color: ghostwhite;
+    /*margin-left: 50px;*/
+
+}
+
+.hero-scroll-cue {
+    color: ghostwhite;
+    font-size: 15px;
+    margin-left: 3px;
+    margin-top: 3px;
+    font-weight: 50px;
+    font-family: var(--font-body);
+
+}
+
+/* =============================================================
+   3. MAIN ARTICLE SECTION-- Text on the left, Graphic on the right
+   ============================================================= */
+
+/* =============================================================
+   3.1 CREATING GRID FOR ARTICLE AND GRAPHIC-- Text on the left, Graphic on the right
+   ============================================================= */
+main {
+    background-color: ghostwhite;
+    /*width: 100%;*/
+
+    /*border-bottom: solid;*/
+    border-bottom-color: #000;
+    margin: 0;
+    /*position: relative;*/
+    /*https://css-tricks.com/findingfixing-unintended-body-overflow/*/
+}
+
+.full-story {
+    display: grid;
+    grid-area: section-article;
+    grid-template-columns: minmax(260px, 30%) 1fr;   /* text column | chart column */
+    grid-template-columns: 0.8fr 1.2fr;   /* text column | chart column */
+    column-gap: 4vw;
+    /*max-width: 1500px;*/
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 1vw;
+    padding: 2rem;
+    align-items: center;
+    align-items: start;
+    /*overflow-x: clip;*/
+
+}
+
+.svg-container {
+    min-width: 0;
+    position: relative;
+    /*max-width: 100%;*/
+    /*max-height: 650px;*/
+    /*max-height: 100%;*/
+}
+
+.graphic {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  /*top: 40px;*/
+  /*height: 100svh;*/
+  height: fit-content;
+  /*height:80vh;*/
+  margin: 0;
+  /*margin-top: 20px;*/
+  padding: 2vh 0 3vh;
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  /*justify-content: center;*/
+  /*flex-wrap: wrap;*/
+}
+
+.visual {
+    position: relative;
+    min-width: 0;
+}
+
+
+#sole-svg { 
+    flex: 1; 
+    width: 100%;
+    /*width: 650px;*/
+    /*max-width: 800px;*/
+    max-width: 100%;
+    min-width: 200px;
+    height: 100%; 
+    min-height: 0; 
+    /*max-height: 100%; */
+    max-height: 650px; 
+    /*display: block;*/ 
+    overflow: hidden; 
+    background-color: navajowhite;
+
+    
+}
+
+
+.steps {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  /*padding: 55vh 0 110vh;    /* top: scroll before the text arrives; bottom: how long the chart stays pinned after */
+  /*padding: 5vh 0 110vh; */   /* top: scroll before the text arrives; bottom: how long the chart stays pinned after */
+  padding-top: 2px;    /* top: scroll before the text arrives; bottom: how long the chart stays pinned after */
+  padding-bottom: 20px;
+  gap: 5px;
+}
+
+/* =============================================================
+   3.2 CREATING ARTICLE -- 
+   ============================================================= */
+
+
+
+.step {
+    /*margin: 25px 0;*/
+    margin-bottom: 1px;
+    /*border-bottom: solid black;*/
+    font-size: var(--font-story-size);
+    max-width: 900px;
+    min-width: 300px;
+    line-height: 1.5;
+    opacity: 0.15;
+    transform: translateY(4.5px);
+    transition: opacity 700ms ease;
+    /*padding: 10px;*/
+    overflow: clip;
+    padding-top: 10px ;
+    padding-bottom: 10px ;
+    height: 300px;
+
+}
+
+.step.is-active {
+    border-right-color: #01080D;
+    opacity: 1;
+    /*border: solid 2px;
+    border-radius: 5px*/
+}
+
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step.is-active:last-child {
+    margin-bottom: 0px;
+}
+
+
+/*.step + .step { margin-top: 90vh; }*/
+
+/*.step + .step { margin-top: 10vh; }*/
+
+/*
+.step h2, .step p {
+    margin: 0;
+}
+
+*/
+
+.step-h2 {
+    font-size: var(--font-size-story-heading);
+    font-weight: var(--font-weight-story-heading);
+    text-align: left;
+}
+
+.step-p {
+    font-size: var(--font-size-story-body);
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-family: var(--font-family-story-body);
+   
+    /*margin-bottom: 10px;*/
+
+}
+
+/* can use cute anime faces here for the list */
+.step-ul {
+    /*list-style:circle;*/
+    list-style-type: "(˶>⩊<˶) ";
+    margin-left: 10px;
+    list-style-position:inside;
+    font-size: var(--font-size-story-listitem);
+
+}
+
+.step-li {
+    /*padding-left: 10px;*/
+    text-indent: 4%;
+    /* need to pick another color here? Or the icon image should be enough?*/
+    color: var(--color-accent)
+    /*font-style: italic;*/
+
+}
+
+
+.highlight {
+    background-color: crimson;
+    color: ghostwhite;
+    font-weight: 200;
+    /*padding: 4px;*/
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: 5px;
+    
+}
+
+.highlight-year {
+    background-color: blueviolet;
+    color: ghostwhite;
+    font-weight: 200;
+    /*padding: 4px;*/
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: 5px;
+    
+}
+
+.highlight-rank {
+    background-color: blue;
+    color: ghostwhite;
+    font-weight: 200;
+    /*padding: 4px;*/
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: 5px;
+    
+}
+
+
+
+
+
+/*
+.step h2{
+    text-align: right;
+    font-size: 2em;
+    padding-bottom: 25px;
+    line-height: .9em;
+}
+    */
+
+/*
+.step h2, .step p{
+    padding-right: 25px;
+    border-right: 2px solid #8C8274;
+    color: #8C8274;
+}
+    */
+
+/*
+
+.step.is-active h2, .step.is-active p{
+    border-right-color: #01080D;
+    color: #01080D;
+}
+*/
+
+/*
+p {
+    text-align: justify;
+    margin-bottom: 25px;
+
+}
+*/
+
+/*
+.step p{
+    font-size: .9em;
+}
+
+*/
+
+/*
+p.seperator{
+    text-align: center;
+    font-weight: 700;
+    font-size: 1em;
+    margin: 50px 0;
+    border-bottom: 2px solid #8C8274;
+}
+*/
+
+/* =============================================================
+   3. DEFINING THE SCROLLY SECTION
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+
+/*
+#scrolly {
+   
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+
+
+section.generic{
+    width: 500px;
+    margin: 0 auto;
+    background: none;
+}
+
+section#intro{
+    padding: 50px 0 0 0;
+}
+#language{
+    background: #01080D;
+    padding: 5px 10px;
+    color: #F2E8DC;
+    font-size: .8em;
+}
+*/
+
+/* =============================================================
+   3. DEFINING THE FIGURE
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+/* =============================================================
+   3.1 FIGURE CAPTION
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+
+.figure-title {
+    padding-left: 0px; 
+    display: flex; 
+    flex-direction: column;
+}
+
+/* is this actually needed?
+Any need for the grid here?
+
+Just set everything's opacity to 0 unless it is active
+*/
+.chart-titles {
+    display: grid;
+    
+}
+
+.chart-title-item {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    opacity: 1.0;
+    transition: opacity 500ms ease;
+    gap:8px;
+        
+}
+
+/* class only works if known  on JS side*/
+.chart-title-item.is-active {
+    opacity: 1;
+}
+
+.chart-title {
+  font-family: var(--font-family-caption-title);
+  font-weight: 400;
+  font-size: var(--font-size-story-heading);
+  margin: 0 0 0.2em;
+}
+
+.chart-desc { 
+    margin: 0; 
+    /*color: coral;*/
+    color: navy;
+    font-size:15px; 
+    font-family: var(--font-family-caption-sub);
+}
+
+/* =============================================================
+   3.2 SVG-----CHART AND IMAGE
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+
+/*
+
+figure {
+    position: -webkit-sticky;
+    position: sticky;
+    right: 0;
+    width: 1000px;
+    margin: 0 auto;
+    -webkit-transform: translate3d(0, 0, 0);
+    -moz-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    z-index: 10;
+}
+*/
+
+/*
+#testing_one_svg { 
+    flex: 1; 
+    
+    /*width: 1200px;
+    height: 750px; 
+    max-height: 1200px;
+    display: flex; 
+    overflow: visible; 
+}
+*/
+
+/*
+#testing_one_svg {
+    display: flex;
+     justify-content:center; 
+     align-items: center; 
+     max-width: 100%;
+}
+     */
+
+#sole-svg { 
+    flex: 1; 
+    width: 100%;
+    /*width: 650px;*/
+    /*max-width: 800px;*/
+    max-width: 100%;
+    min-width: 200px;
+    /*height: 100%; */
+    min-height: 0; 
+    max-height: 100%; 
+    display: block; 
+    overflow: visible; 
+    
+    background-color: navajowhite;
+}
+
+
+.div_bar_chart{
+    /*width: 100%;*/
+    /*height: 100%;*/
+    box-shadow: 0 0 80px #ccc;
+
+  
+    float: right;
+}
+
+
+.chart-release-yaxis {
+
+    fill: var(--color-text); font-family: var(--font-body); font-size: 20px; 
+}
+
+.yAxis {
+    padding: 0.6;
+}
+
+.xAxis {
+    padding: 0.2;
+}
+.yAxis text {
+
+    fill: var(--color-chart-axis-y); font-family: var(--font-body); font-size: 15px; 
+}
+
+.xAxis text {
+
+    fill: var(--color-chart-axis-x); font-family: var(--font-body); font-size: 15px; 
+}
+
+.tooltip{
+    margin: 0 auto;
+    color: #01080D;
+    position: absolute;
+    bottom: -35px;
+    right: 20px;
+    width: 500px;
+    text-align: right;
+    font-size: .8em;
+    font-weight: 700;
+}
+
+
+.outline_item {
+    font-weight: bold;
+}
+
+/* better to do as a function in JS? */
+.hide {
+    opacity: 0;
+}
+
+.show {
+    opacity: 1;
+}
+
+.show_hide {
+    opacity: 0.5;
+}
+
+
+/* =============================================================
+   4. DISCUSSION SECTION ----NOTES & ACKNOWLEDGEMENT
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+
+a {
+    color: peru;
+    color: orange;
+    color: #005805;
+    text-decoration:underline;
+}
+
+.discussion {
+    display: flex;
+    grid-area: section-discussion;
+
+    background-color: #000080;
+    /*background-color: #696969;*/
+    background-color: navajowhite;
+    flex-direction: column;
+    gap: 60px;
+    /*margin-left: 10px;*/
+    padding-bottom: 30px;
+    padding-left: 10px;
+    padding-top: 30px;
+
+    
+}
+
+/* less hard-coding? */
+/* or just re-do for mobile*/
+.acknowledgement {
+    display: flex;
+    flex-direction: column;
+    
+    flex-wrap: wrap;
+    flex-shrink: var(--spacing-xs);
+    gap: 10px;
+    align-items: left;
+    margin-left: 10px;
+    padding: 10px;
+    /*background-color: #777;*/
+    /*
+    border-top:#01080D;
+
+    border-width: 10px;
+    border-top:solid;
+    */
+}
+
+.acknowledgement h3 {
+    font-weight: var(--font-weight-story-heading);
+    font-size: var(--font-size-story-heading);
+    color: navy;
+}
+
+.acknowledgement p {
+    
+    font-size: var(--font-size-story-body);
+    color: black;
+
+}
+
+.acknowledgement hr {
+    border: solid;
+  border-top: 3px double #333333;
+  color: #333333;
+  overflow: visible;
+  text-align: center;
+  height: 5px;
+}
+
+.notes {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    flex-shrink: var(--spacing-xs);
+    gap: 20px;
+    /*background-color: #000080;*/
+    margin-left: 10px;
+    /*border-top: solid salmon;*/
+    padding-top: 20px;
+    margin-top:20px;
+
+}
+
+.notes h3 {
+    font-weight: var(--font-weight-story-heading);
+    font-size: var(--font-size-story-heading);
+    color: navy;
+}
+
+.notes p {
+    
+    font-size: var(--font-size-story-body);
+    color: black;
+}
+
+/*
+.notes.acknowledgement {
+    background-color: brown;
+}
+*/
+
+
+.anime_image {
+    margin-left:20px;
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1);
+
+}
+
+.story_title h1 {
+    
+    margin-left: 10px;
+}
+
+.titles {
+    background-color: ghostwhite;
+    margin: 10px;
+}
+
+/* Maybe use to fill up gap between hero section and main section*/
+#outline {
+    /*position: fixed;*/
+    left: 20;
+    right: 20;
+  top: 10;
+  display: none;
+  background-color: transparent;
+  color: transparent;
+  
+
+  /* Dimensions */
+  /*width: 100%;*/
+
+  /*height: 5px;*/
+ width: 1100px;
+ z-index: 20;
+    background-color: #777;
+
+
+
+.change-before {
+    color: blue;
+    background: blue;
+
+    font-weight: 600px;
+}    
+
+.step-link  a {
+    color: red;
+    text-decoration: none;
+    background-color: red;
+    
+}
+
+.steps >  a {
+    color: red;
+    text-decoration: none;
+    background-color: red;
+    
+}
+
+.change_after {
+    color: orange;
+    font-weight: 600px;
+    background-color: burlywood;
+}    
+    
+}
+
+/* change to a class that is flexbox, and also add to CSS grid */
+/* re-do the whole layout as a grid first and then flexbox each elemtn in the grid*/
+/* keep main to be like webnovel which usually has two backgrounds? */
+
+
+
+/*
+h1 {
+    font-size: 3em;
+    line-height: 1em;
+    font-weight: 100;
+    margin-bottom: 50px;
+}
+
+*/
+/*
+h1 strong, h2, h3{
+    font-weight: 700;
+}
+
+*/
+
+/*
+h3{
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+*/
+
+
+/*
+#avicii_viz{
+        background-color: #01080D;
+    width: 750px;
+    float: right;
+}
+*/
+
+
+
+
+
+    
+
+
+/*
+.step p{
+    font-size: .9em;
+}
+
+*/
+
+
+
+
+
+
+/*
+a{
+    font-weight: 700;
+    color: #F14F54;
+    
+}
+
+*/
+
+/*
+#footer{
+    width: 100%;
+    color: #F2E8DC;
+    background-color: #01080D;
+    margin-top: 50px;
+    padding: 50px 0;
+}
+#footer p{
+    width: 500px;
+    margin: 0 auto;
+}
+
+*/
+
+/* =============================================================
+   4. @Media FOR MOBILE
+   // also, check for the overlay and see how it is done
+   // and basic reference: https://pudding.cool/process/introducing-scrollama/
+   ============================================================= */
+
+
+/* Responsive Breakpoint */
+/* 2026-09-20: Still need to fix!*/
+/* work on this for 2026-09-22; need to get southwest style in*/
+@media (max-width: 48rem) {
+  .page-layout {
+    display: grid;
+    /* YOUR CODE: grid-template-areas */
+    grid-template-areas: 
+        "section-navbar"
+        "section-hero"
+        "section-article"
+        "section-discussion";
+        /*"section-footer";*/
+    /* YOUR CODE: grid-template-columns */
+    grid-template-columns: auto;
+    
+    /*grid-template-rows: 7% 33% 63% 7%;*/
+    /*row-gap: 2px;*/
+    justify-items:"self-start";
+    /*grid-template-rows: auto;*/
+    /* YOUR CODE: grid-template-rows */
+    min-height: 100vh;
+    column-gap: auto;
+    /*place-items: center;*/
+    /*gap: var(--spacing-xs);*/
+    }
+    .hero {
+
+        grid-area: section-hero;
+        min-height: 10%;
+        max-height: 100%;
+        /*height: 50px;*/
+        /*width: 1000px;*/
+        max-width: 100%;
+        /*max-width:1184px;*/
+        min-width: 10%;
+        /*flex-wrap: wrap;*/
+        /*margin: 0 auto;*/
+        margin: 0;
+        gap: 20px;
+        display: flex;
+        flex-shrink: 10;
+        flex-direction: column;
+
+        align-items:center;
+       
+        background-color: navajowhite;
+        background-color: #000080;
+        padding-top: 5%;
+        padding: 50px;
+        overflow-x: hidden;
+
+
+
+
+    }
+    
+    .full-story {
+        display: grid;
+        grid-area: section-article;
+    /* text column | chart column */
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0 1rem;
+
+    }
+    
+    .svg-container {
+        
+    height: 100%;
+    max-height: none;
+    }
+    .graphic {
+        top: 0;
+        height: 34vh;
+        min-height: 190px;
+        max-height: 300px;
+        padding: 0.5rem 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .step {
+        min-height: 65vh;
+        padding: 3rem 0;
+    }
+
+    .step-h2 {
+        font-size: 2rem;
+    }
+
+    .step-p {
+        font-size: 1rem;
+    }
+    /*uzing zoom can work https://stackoverflow.com/questions/63815101/d3js-how-do-i-make-my-visualization-responsive*/
+    .barstor {
+        zoom: 2.0;
+        margin-left: 10px;
+    }
+
+    .yAxis text {
+        font-size: 10px;
+        color: black;
+    }
+
+    .xAxis text {
+        font-size: 10px;
+        color: black;
+    }
+
+    
+  
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition: none;
+  }
+}
+  
+
+
