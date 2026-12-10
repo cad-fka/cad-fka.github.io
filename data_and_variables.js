@@ -48,22 +48,22 @@ let CHART_GO = false;
 // can then just update the inner HTML at each step?
 const CAPTION_WN = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
-    <h2 class="chart-title"> Brief Web Novel History</h2>
-    <p class="chart-desc"> Narou </p>
+    <h2 class="chart-title"> Brief History</h2>
+    <p class="chart-desc"> How Web Novels got started </p>
 </div>
 `;
 
 const CAPTION_WN_ADAP = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
     <h2 class="chart-title"> Popular Adaptations </h2>
-    <p class="chart-desc"> This is a background on webnovels</p>
+    <p class="chart-desc"> Popular adaptations of <abbr>WNs</abbr> </p>
 </div>
 `;
 
 const CAPTION_WN_PIPE = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
     <h2 class="chart-title"> WN -> ? -> Anime </h2>
-    <p class="chart-desc"> This is a background on webnovels</p>
+    <p class="chart-desc"> The <abbr>WN</abbr>-to-Anime Pipeline </p>
 </div>
 `;
 
@@ -79,15 +79,15 @@ const CAPTION_WN_EX = `
 const CAPTION_REL_2010 = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
     <h2 class="chart-title"> Anime Releases</h2>
-    <p class="chart-desc"> The cumulative count of anime released during the decade, grouped by their source.</p>
+    <p class="chart-desc"> The cumulative count of anime released in the 2010s, grouped by their source.</p>
 </div>
 `;
 
 // can then just update the inner HTML at each step?
 const CAPTION_REL_2020 = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
-    <h2 class="chart-title"> Anime Releases</h2>
-    <p class="chart-desc"> Anime releases by source</p>
+    <h2 class="chart-title"> Anime Releases for the 2020s</h2>
+    <p class="chart-desc"> The cumulative count of anime released in the 2020s, grouped by their source.</p>
 </div>
 `;
 
@@ -102,7 +102,7 @@ const CAPTION_GROWTH = `
 // can then just update the inner HTML at each step?
 const CAPTION_SCORE_2010 = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
-    <h2 class="chart-title"> MyAnimeList (MAL) Score</h2>
+    <h2 class="chart-title"> MyAnimeList (MAL) Score for the 2010s</h2>
     <p class="chart-desc"> The aggregate user rating for animes rated on <abbr>MAL</abbr> </p>
 </div>
 `;
@@ -110,7 +110,7 @@ const CAPTION_SCORE_2010 = `
 // need a link here to explain the score? or just provide it in notes
 const CAPTION_SCORE_2020 = `
 <div class="chart-title-item" id="chart-title-wn" data-step="1">
-    <h2 class="chart-title"> MyAnimeList (MAL) Score</h2>
+    <h2 class="chart-title"> MyAnimeList (MAL) Score for the 2020s</h2>
     <p class="chart-desc"> The aggregate user rating for animes rated on <abbr>MAL</abbr>  </p>
 
 </div>
@@ -125,8 +125,10 @@ const CAPTION_END = `
 `;
 
 // need alttext for each image
-const ALT_WN ="Screenshot of the Narou Web Novel Platform";
-const ALT_RZ ="Screenshot of the Re:Zero Web Novel on the Narou platform, translated from Japanese into English";
+const ALT_PLATFORM ="Screenshot of the Narou Web Novel Platform";
+const ALT_REZERO ="Screenshot of the Re:Zero Web Novel on the Narou platform, translated from Japanese into English";
+const ALT_MEME ="4-panel meme about the Web Novel to Anime Pipeline";
+const ALT_ANIME ="A collage of covers of Anime adaptations of Web Novels";
 
 const MARGIN = {
   "top": 50,
