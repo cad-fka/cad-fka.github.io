@@ -53,7 +53,7 @@ function handleResize() {
 
 // scrollama event handlers
 
-const toolTipState = 'title';
+let toolTipState = 'title';
 
 /*
 scrollama magic happens here:
