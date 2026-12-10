@@ -1,18 +1,16 @@
 // using d3 for convenience
-var main = d3.select("main");
-var scrolly = main.select("#scrolly");
+const main = d3.select("main");
+const scrolly = main.select("#scrolly");
 //var scrolly = d3.select("main");
-var figure = scrolly.select("figure");
-var article = scrolly.select("article");
-var step = article.selectAll(".step");
+const figure = scrolly.select("figure");
+const article = scrolly.select("article");
+const step = article.selectAll(".step");
 let caption = figure.select(".chart-title-item");
-
-console.log(caption);
 
 //console.log(`caption.for is ${caption.dataset.for}`);
 
 // initialize the scrollama
-var scroller = scrollama();
+const scroller = scrollama();
 
 // generic window resize listener event
 function handleResize() {
@@ -30,7 +28,7 @@ function handleResize() {
 
     // 3. tell scrollama to update new element dimensions
 
-    const breakpoint = '(max-width: 48px)';
+    const breakpoint = '(max-width: 48rem)';
     const enhanced = window.matchMedia(breakpoint).matches;
 
     if (enhanced) {
@@ -95,7 +93,7 @@ function handleStepEnter(response) {
             //showAnimeCover();
             showCaptionWN(CAPTION_WN);
             removeSoleSVGIMG();
-            showWNimage(WN_PLATFORM);
+            showWNimage(WN_PLATFORM, ALT_PLATFORM);
 
 
             //hideBarChart();
@@ -163,7 +161,7 @@ function handleStepEnter(response) {
             removeSoleSVG();
             //showCaptionWN(CAPTION_WN);
             removeSoleSVGIMG();
-            showWNimage(WN_REZERO);
+            showWNimage(WN_REZERO, ALT_REZERO);
             
 
             //removeIMG();
@@ -178,7 +176,7 @@ function handleStepEnter(response) {
 
                 remove2010rel();
 
-                showCaptionWN();
+                showCaptionWN(CAPTION_WN_EX);
                 showWNimage();
                 removeSoleSVG();
                 //removeSoleSVGIMG();
@@ -212,7 +210,7 @@ function handleStepEnter(response) {
             //removeSoleSVG();
 
             removeSoleSVGIMG();
-            showWNimage(WN_MEME);
+            showWNimage(WN_MEME, ALT_MEME);
 
             //removeSoleSVG();
 
@@ -586,7 +584,7 @@ function init() {
             step: "#scrolly article .step",
             offset: 0.5,
             //offset: 2.0,
-            debug: true
+            debug: false
         })
         .onStepEnter(handleStepEnter)
         .onStepExit(handleStepExit);
